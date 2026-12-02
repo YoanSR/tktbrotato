@@ -143,3 +143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   Health: 1
+  aa: {x: -4, y: -1, z: 0}
+  bb: {x: -2, y: -2, z: 0}
+  cc: {x: -5, y: 3, z: 0}
+  _firstWaypointAttack: {fileID: 5441687794907341385, guid: dcf3cca72138d93469211a72f96261b0, type: 3}

@@ -28,9 +28,6 @@ public class Bullet : MonoBehaviour
             _breakParticles.transform.position = transform.position;
             _breakParticles.Play();
         }
-        
-
-        
         Destroy(gameObject);
     }
 }

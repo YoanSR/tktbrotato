@@ -2,15 +2,19 @@ using System;
 using System.Collections;
 using DG.Tweening;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class EnemiesManager : MonoBehaviour
 {
     [SerializeField] private GameObject _beePrefab;
     
     private Sequence _seq;
+
+    private int _attackingEnemies; 
     
     void Start()
     {
+        Screen.SetResolution(600, 800, false);
         StartCoroutine(SpawnLeft());
         StartCoroutine(SpawnRight());
     }
@@ -24,9 +28,9 @@ public class EnemiesManager : MonoBehaviour
             bee.transform.parent = transform;
             
             if (i % 2 == 0)
-                bee.GetComponent<Enemy>().cc = new Vector3(i * 0.5f + 0.5f, 2, 0);
+                bee.GetComponent<Enemy>().cc = new Vector3(i * 0.5f + 0.5f, 4, 0);
             else
-                bee.GetComponent<Enemy>().cc = new Vector3(i * 0.5f, 1, 0);
+                bee.GetComponent<Enemy>().cc = new Vector3(i * 0.5f, 3, 0);
             
             yield return new WaitForSeconds(0.25f);
         }
@@ -48,9 +52,9 @@ public class EnemiesManager : MonoBehaviour
             bee.GetComponent<Enemy>().bb.x = bee.GetComponent<Enemy>().bb.x * -1;
             
             if (i % 2 == 0)
-                bee.GetComponent<Enemy>().cc = new Vector3(i * 0.5f -0.5f, 2, 0);
+                bee.GetComponent<Enemy>().cc = new Vector3(i * 0.5f -0.5f, 4, 0);
             else
-                bee.GetComponent<Enemy>().cc = new Vector3(i * 0.5f, 1, 0);
+                bee.GetComponent<Enemy>().cc = new Vector3(i * 0.5f, 3, 0);
             
             yield return new WaitForSeconds(0.25f);
         }
@@ -59,7 +63,38 @@ public class EnemiesManager : MonoBehaviour
     private void Moving()
     {
         _seq = DOTween.Sequence();
-        _seq.Append(transform.DOLocalMoveX(-2, 3f)).SetEase(Ease.Linear);
-        _seq.Append(transform.DOLocalMoveX(2, 3f)).SetEase(Ease.Linear).OnComplete(Moving);
+        _seq.Append(transform.DOLocalMoveX(-1, 5f)).SetEase(Ease.Linear);
+        _seq.Append(transform.DOLocalMoveX(1, 5f)).SetEase(Ease.Linear).OnComplete(() =>
+        {
+            RandomRoll();
+            Moving();
+        }) ;
+    }
+
+    private void RandomRoll()
+    {
+        _attackingEnemies = 0;
+        
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            if (_attackingEnemies >= 2)
+                break;
+            var pull = Random.Range(0, 5);
+            Debug.Log(pull);
+            if (pull == 1)
+            {
+                _attackingEnemies++;
+                Transform enemy;
+                enemy = transform.GetChild(i);
+                enemy.GetComponent<Enemy>().Attack();
+            }
+        }
+        
+        // foreach (GameObject enemy in transform.GetChild(transform.childCount))
+        // {
+        //     var pull = Random.Range(0, 1);
+        //     if(pull == 1)
+        //         enemy.GetComponent<Enemy>().Attack();
+        // }
     }
 }
